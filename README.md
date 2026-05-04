@@ -49,7 +49,7 @@ jobs:
 |-------|-------------|---------|
 | `path` | Directory to scan | `.` |
 | `threshold` | Minimum passing score (0–100). Fails the check if the score is below this. | `0` |
-| `severity` | Minimum severity to report (`critical`, `high`, `medium`, `low`) | `low` |
+| `fail-on` | Fail if any finding at this severity or above (`critical`, `high`, `medium`). Leave empty to use threshold only. | _(disabled)_ |
 | `sarif` | Path to write SARIF output (upload to GitHub Security tab) | _(disabled)_ |
 | `fail-on-secrets` | Fail the check if any secrets are detected | `true` |
 | `node-version` | Node.js version used to run the scanner | `20` |

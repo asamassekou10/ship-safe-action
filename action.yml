@@ -14,10 +14,10 @@ inputs:
     description: Minimum passing score (0-100). Fail the check if score is below this.
     required: false
     default: '0'
-  severity:
-    description: Minimum severity to report (critical, high, medium, low)
+  fail-on:
+    description: Fail if any finding at this severity or above (critical, high, medium). Leave empty to use threshold only.
     required: false
-    default: 'low'
+    default: ''
   sarif:
     description: Path to write SARIF output (for GitHub Security tab)
     required: false
@@ -55,19 +55,21 @@ runs:
       id: scan
       shell: bash
       run: |
-        SARIF_FLAG=""
+        EXTRA_FLAGS=""
         if [ -n "${{ inputs.sarif }}" ]; then
-          SARIF_FLAG="--sarif ${{ inputs.sarif }}"
+          EXTRA_FLAGS="$EXTRA_FLAGS --sarif ${{ inputs.sarif }}"
+        fi
+        if [ -n "${{ inputs.fail-on }}" ]; then
+          EXTRA_FLAGS="$EXTRA_FLAGS --fail-on ${{ inputs.fail-on }}"
         fi
 
         # Run the scan — capture stdout (JSON) while letting stderr flow to the log
         set +e
         OUTPUT=$(npx --yes ship-safe@latest ci "${{ inputs.path }}" \
           --threshold "${{ inputs.threshold }}" \
-          --severity "${{ inputs.severity }}" \
           --json \
           --no-ai \
-          $SARIF_FLAG)
+          $EXTRA_FLAGS)
         EXIT_CODE=$?
         set -e
 

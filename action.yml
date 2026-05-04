@@ -68,7 +68,6 @@ runs:
         OUTPUT=$(npx --yes ship-safe@latest ci "${{ inputs.path }}" \
           --threshold "${{ inputs.threshold }}" \
           --json \
-          --no-ai \
           $EXTRA_FLAGS)
         EXIT_CODE=$?
         set -e

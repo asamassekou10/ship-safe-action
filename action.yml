@@ -60,14 +60,14 @@ runs:
           SARIF_FLAG="--sarif ${{ inputs.sarif }}"
         fi
 
-        # Run the scan and capture JSON output
+        # Run the scan — capture stdout (JSON) while letting stderr flow to the log
         set +e
         OUTPUT=$(npx --yes ship-safe@latest ci "${{ inputs.path }}" \
           --threshold "${{ inputs.threshold }}" \
           --severity "${{ inputs.severity }}" \
           --json \
           --no-ai \
-          $SARIF_FLAG 2>/dev/null)
+          $SARIF_FLAG)
         EXIT_CODE=$?
         set -e
 
